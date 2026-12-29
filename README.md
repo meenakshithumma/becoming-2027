@@ -1,25 +1,18 @@
 # Becoming — 2027 (Installable PWA)
 
-An offline-first, mobile-first Progressive Web App for your daily Universe Signs, Wins, Weekly & Monthly Check-Ins, **Health — Pink Catalog** calendar, and mindful **Money Ledger (₹)**.
+An offline-first, mobile-first sanctuary with a 3-layer **Starflow Canvas**, dedicated micro-themes across every tab, and full on-device storage with one-tap Google Drive-ready `.json` backups.
 
-## Files
-- `index.html` — App shell, PWA/iOS meta tags, and all 5 tabs
-- `styles.css` — Mobile-first design system with safe-area inset support
-- `app.js` — Offline persistence (`localStorage` + automatic migration from `becoming_2027_v1`), Service Worker lifecycle, install prompt handling, and backup export/import
-- `sw.js` — Versioned offline-first Service Worker (`becoming-pwa-v1.0.0`)
-- `manifest.webmanifest` — Standalone app manifest with maskable icons and app shortcuts
-- `icons/` — Vector favicon (`favicon.svg`), `apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png`, and `icon-maskable-512.png`
+## Features
+- **On-Open Ritual**: Full-bleed HTML5 Canvas 3-layer starfield reacting to scroll velocity & pointer/touch trails (with a **Reduced Motion** toggle in Settings), plus `"Hey Meenamma,"` in Cormorant Garamond and rotating direct-from-the-universe `"You are..."` affirmations.
+- **Home (Galaxy Void `#070A16` + Gold `#F3D58D`)**: Glassmorphic cards, live sign cycler, **Seasons of Work (Q1–Q4 2027)** progress strip, overview tiles, and Vault shortcuts.
+- **Wins — Not So Little Wins (Warm Cream Parchment `#FDF8F0` / Ink `#2C221E`)**: Bound pocket-book layout for date-stamped life wins and ruled freeflow reflections.
+- **Reviews (Segmented Switcher)**:
+  - **Weekly Check-In (Soft Morning Sky `#E8F1F8`)**: Week range, guilt-free Mon–Sun habit tracker (9 habits), 8 reflection prompts, 7 alignment sliders (1–5), Next Week's Intentions, and snapshot archive.
+  - **Monthly Reset (Twilight Lavender `#1D1633` / Lilac `#D8CCF8`)**: 2027 month switcher and all 8 monthly reflection sections.
+- **Health — Pink Catalog (`#F9DCE5` / `#FFF2F6` / `#E11D48`)**: Strictly scoped to the Health tab — tap any date to stamp a crimson ♥ blocker and open its note field.
+- **Money (Velvet Forest Green `#0D1F1B` / Champagne Gold `#D9B978`)**: Fast expense logger in `₹` with Amount, Category, required `"Why did I spend this?"` reason field, and monthly breakdown.
+- **Vault & Seasons**: Seasons of Work (Q1–Q4), Vision Board gallery (`./assets/vision-board.png` + offline local uploads stored in **IndexedDB**), 2027 `"I am..."` affirmations, and a reserved **Alter Ego** editorial page.
+- **Offline PWA & Safe Backup**: `manifest.json`, `sw.js` (`becoming-pwa-v2.0.0`), all relative `./` paths, and one-tap **Export / Import Backup (`.json`)** including Vision Board images.
 
-## Deploying for Mobile Installation
-Service workers and home-screen installation require **HTTPS** (or `localhost` for testing). Deploy the contents of this folder to any static HTTPS host:
-- **Netlify Drop / Netlify** — Drag and drop the `becoming-pwa` folder
-- **Vercel / Cloudflare Pages** — Connect the folder or repo as a static site (no build step needed)
-- **GitHub Pages** — Push the folder contents to a repo and enable Pages (all paths are relative, so project subpaths work out of the box)
-
-## Installing on Your Phone
-- **Android (Chrome)**: Open the deployed HTTPS URL and tap **Install** in the app banner (or **⋮ → Install app**).
-- **iPhone / iPad (Safari)**: Open the deployed HTTPS URL, tap **Share**, then **Add to Home Screen**.
-- **Backup & Restore**: Open the gear icon in the top-right corner to export or import all your data as a `.json` file.
-
-## Updating the App
-When you edit files and redeploy, bump `CACHE_VERSION` inside `sw.js`. Users will see a subtle toast inviting them to refresh into the new version.
+## Live URL & Android Install
+Open `https://meenakshithumma.github.io/becoming-2027/` in Chrome on Android and tap **Install** (or **⋮ → Install app**).

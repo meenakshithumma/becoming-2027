@@ -1,7 +1,7 @@
 {
-  "name": "Becoming — 2027",
+  "name": "Becoming",
   "short_name": "Becoming",
-  "description": "A calm, offline-first personal sanctuary for 2027 — daily signs, wins, check-ins, Pink Catalog health calendar, and mindful money ledger.",
+  "description": "2027 — The Woman I Am Becoming. An offline-first personal sanctuary for universe signs, wins, check-ins, Pink Catalog health, mindful money, and Vault & Seasons.",
   "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
@@ -42,22 +42,25 @@
     {
       "name": "Not So Little Wins",
       "short_name": "Wins",
-      "description": "Capture a win or blessing from today",
       "url": "./index.html#wins",
       "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Health — Pink Catalog",
       "short_name": "Health",
-      "description": "Toggle ♥ blockers on your monthly calendar",
       "url": "./index.html#health",
       "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Money Ledger",
       "short_name": "Money",
-      "description": "Log mindful spending in ₹",
       "url": "./index.html#money",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Vault & Seasons",
+      "short_name": "Vault",
+      "url": "./index.html#vault",
       "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
     }
   ]

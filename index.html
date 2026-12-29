@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070A16" />
-  <meta name="description" content="Becoming — 2027. An installable, offline-first personal sanctuary for daily universe signs, wins, check-ins, Pink Catalog health calendar, and mindful money ledger." />
+  <meta name="description" content="Becoming — 2027. An installable, offline-first sanctuary for daily universe signs, wins, weekly and monthly resets, Pink Catalog health calendar, mindful money ledger, and Vault &amp; Seasons." />
 
   <!-- PWA & iOS standalone tags -->
   <meta name="mobile-web-app-capable" content="yes" />
@@ -12,33 +12,33 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Becoming" />
 
-  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
 
-  <title>Becoming — 2027</title>
+  <title>Becoming</title>
 
-  <!-- Optional editorial typography with instant system fallbacks offline -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="sky-backdrop" aria-hidden="true"></div>
+  <!-- Full-bleed 3-layer Starflow Canvas -->
+  <canvas id="starflowCanvas" class="starflow-canvas" aria-hidden="true"></canvas>
 
-  <!-- Opening Universe Sign Ritual -->
+  <!-- Opening On-Open Ritual -->
   <section class="sign-hero" id="signHero" aria-label="Daily Universe Sign">
     <div class="sign-inner">
       <div class="hero-emblem" aria-hidden="true">
-        <img src="./icons/favicon.svg" alt="" width="56" height="56" />
+        <img src="./icons/favicon.svg" alt="" width="50" height="50" />
       </div>
       <p class="hero-eyebrow">2027 &middot; THE WOMAN I AM BECOMING</p>
       <h1 class="hero-greeting">Hey Meenamma,</h1>
       <blockquote class="hero-sign" id="dailySign">
-        You allow abundance and money naturally, and your timing is working in your favor.
+        You are allowing abundance and money naturally, and your timing is working in your favor.
       </blockquote>
       <div class="hero-actions">
         <button type="button" class="btn-ghost" id="heroShuffleBtn">
@@ -50,7 +50,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
         </button>
       </div>
-      <p class="scroll-hint">Scroll down gently to enter</p>
+      <p class="scroll-hint">Scroll down gently to drift into your sanctuary</p>
     </div>
   </section>
 
@@ -63,21 +63,24 @@
       </button>
 
       <div class="topbar-actions">
-        <span class="status-pill" id="connectionBadge" title="Offline-ready storage active">
+        <span class="status-pill" id="connectionBadge" title="Offline storage active">
           <span class="status-dot" aria-hidden="true"></span>
           <span id="connectionText">Ready</span>
         </span>
-        <button type="button" class="icon-btn install-trigger hidden" id="installHeaderBtn" aria-label="Install app" title="Install app">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <button type="button" class="icon-btn" id="vaultQuickBtn" aria-label="Open Vault and Seasons" title="Vault &amp; Seasons">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
         </button>
-        <button type="button" class="icon-btn" id="backupOpenBtn" aria-label="Backup and settings" title="Backup &amp; settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <button type="button" class="icon-btn install-trigger hidden" id="installHeaderBtn" aria-label="Install app" title="Install app">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="backupOpenBtn" aria-label="Settings and backup" title="Settings &amp; backup">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </header>
 
     <main class="container" id="mainContent">
-      <!-- HOME TAB -->
+      <!-- 1. HOME HUB — Galaxy Void (#070A16) + Gold (#F3D58D) -->
       <section id="tab-home" class="tab-panel" aria-labelledby="homeHeading">
         <div class="section-header">
           <div>
@@ -87,53 +90,86 @@
           <span class="save-indicator" id="globalSaveIndicator">Saved offline</span>
         </div>
 
-        <!-- Install prompt card (auto-hidden when already installed or dismissed) -->
         <div class="install-banner hidden" id="installBanner">
           <div class="install-banner-copy">
-            <strong>Install Becoming on your phone</strong>
-            <span>Fast launch, full-screen calm, works offline.</span>
+            <strong>Install Becoming</strong>
+            <span>Add to home screen for offline calm.</span>
           </div>
           <div class="install-banner-actions">
             <button type="button" class="btn-primary btn-sm" id="installBannerBtn">Install</button>
-            <button type="button" class="btn-text btn-sm" id="installDismissBtn" aria-label="Dismiss install banner">Later</button>
+            <button type="button" class="btn-text btn-sm" id="installDismissBtn">Later</button>
           </div>
         </div>
 
-        <!-- Active Universe Sign Card (visible right inside Home!) -->
+        <!-- Daily Sign Cycler -->
         <article class="card sign-card">
           <div class="card-meta">
             <span class="card-kicker">UNIVERSE SIGN</span>
             <span class="card-counter" id="signCounter">1 / 12</span>
           </div>
           <p class="sign-quote" id="homeSignText">
-            You allow abundance and money naturally, and your timing is working in your favor.
+            You are allowing abundance and money naturally, and your timing is working in your favor.
           </p>
           <div class="sign-controls">
-            <button type="button" class="btn-primary btn-sm" id="nextSignBtn">Next Universe Sign</button>
+            <button type="button" class="btn-primary btn-sm" id="nextSignBtn">Next Sign</button>
             <button type="button" class="btn-ghost btn-sm" id="favSignBtn" aria-pressed="false">
               <span id="favSignHeart">♡</span> Save
             </button>
           </div>
         </article>
 
-        <!-- Clean Snapshot Metrics -->
-        <div class="snapshot-grid" role="list" aria-label="Monthly overview">
-          <button type="button" class="snapshot-tile" data-jump="wins" role="listitem">
+        <!-- Seasons of Work (Q1–Q4 2027) Progress Strip -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="card-kicker">SEASONS OF WORK &middot; 2027</span>
+            <button type="button" class="link-inline" data-open-vault="seasons">Open Vault →</button>
+          </div>
+          <div class="seasons-strip" id="homeSeasonsStrip"></div>
+        </article>
+
+        <!-- Overview Tiles -->
+        <div class="snapshot-grid" role="list" aria-label="Sanctuary snapshot">
+          <button type="button" class="snapshot-tile tile-parchment" data-jump="wins" role="listitem">
             <span class="tile-label">Wins</span>
             <strong class="tile-value" id="statWinsCount">0</strong>
-            <span class="tile-sub">logged</span>
+            <span class="tile-sub">pocket book</span>
           </button>
-          <button type="button" class="snapshot-tile snapshot-pink" data-jump="health" role="listitem">
-            <span class="tile-label">Pink Days</span>
-            <strong class="tile-value" id="statHeartCount">0</strong>
+          <button type="button" class="snapshot-tile tile-pink" data-jump="health" role="listitem">
+            <span class="tile-label">Health</span>
+            <strong class="tile-value" id="statHeartCount">0 ♥</strong>
             <span class="tile-sub" id="statHeartMonth">this month</span>
           </button>
-          <button type="button" class="snapshot-tile" data-jump="money" role="listitem">
-            <span class="tile-label">Spent</span>
+          <button type="button" class="snapshot-tile tile-forest" data-jump="money" role="listitem">
+            <span class="tile-label">Money</span>
             <strong class="tile-value" id="statMoneyTotal">₹0</strong>
             <span class="tile-sub">this month</span>
           </button>
         </div>
+
+        <!-- Quick Shortcuts into Vault & Seasons -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="card-kicker">VAULT &amp; SANCTUARY</span>
+          </div>
+          <div class="shortcut-grid">
+            <button type="button" class="shortcut-card" data-open-vault="vision">
+              <strong>Vision Board</strong>
+              <span>2027 imagery &amp; uploads</span>
+            </button>
+            <button type="button" class="shortcut-card" data-open-vault="affirmations">
+              <strong>I Am Affirmations</strong>
+              <span>The woman I am becoming</span>
+            </button>
+            <button type="button" class="shortcut-card" data-open-vault="alterego">
+              <strong>Alter Ego</strong>
+              <span>Reserved editorial page</span>
+            </button>
+            <button type="button" class="shortcut-card" data-jump="reviews">
+              <strong>Weekly / Monthly</strong>
+              <span>Habits, sliders &amp; resets</span>
+            </button>
+          </div>
+        </article>
 
         <!-- Daily Intention -->
         <article class="card">
@@ -144,7 +180,7 @@
           <input id="intentionInput" type="text" placeholder="One gentle focus for today..." autocomplete="off" />
         </article>
 
-        <!-- Saved Favorite Signs -->
+        <!-- Kept Signs -->
         <article class="card hidden" id="favoritesCard">
           <div class="card-meta">
             <span class="card-kicker">KEPT SIGNS</span>
@@ -154,106 +190,189 @@
         </article>
       </section>
 
-      <!-- WINS TAB -->
+      <!-- 2. WINS — Warm Cream Parchment (#FDF8F0) / Ink (#2C221E) -->
       <section id="tab-wins" class="tab-panel hidden" aria-labelledby="winsHeading">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">Gratitude &amp; Evidence</p>
-            <h2 id="winsHeading">Not So Little Wins</h2>
-          </div>
-        </div>
-
-        <article class="card">
-          <form id="winForm" class="stack-form">
-            <label for="winEntryInput" class="field-label">Capture a win or something you received</label>
-            <textarea id="winEntryInput" rows="2" placeholder="A kind moment, a boundary honored, unexpected money, quiet peace..."></textarea>
-            <div class="chip-row" id="winTagRow" role="group" aria-label="Win category">
-              <button type="button" class="chip active" data-tag="Abundance">Abundance</button>
-              <button type="button" class="chip" data-tag="Peace">Peace</button>
-              <button type="button" class="chip" data-tag="Health">Health</button>
-              <button type="button" class="chip" data-tag="Growth">Growth</button>
-              <button type="button" class="chip" data-tag="Love">Love</button>
+        <div class="theme-wins pocketbook">
+          <div class="book-spine" aria-hidden="true"></div>
+          <div class="book-content">
+            <div class="book-head">
+              <div>
+                <p class="book-eyebrow">POCKET BOOK &middot; 2027</p>
+                <h2 id="winsHeading">Not So Little Wins</h2>
+              </div>
+              <span class="book-folio" id="winsTotalLabel">0 entries</span>
             </div>
-            <button type="submit" class="btn-primary">Add Win</button>
-          </form>
-        </article>
+            <p class="book-intro">Date-stamped proof of everything you received, protected, and quietly accomplished.</p>
 
-        <div class="list-header">
-          <span class="card-kicker">LOGGED WINS</span>
-          <span class="muted-note" id="winsTotalLabel">0 entries</span>
-        </div>
-        <ul class="entry-list" id="winsList"></ul>
+            <form id="winForm" class="book-form">
+              <div class="two-col">
+                <div>
+                  <label for="winDateInput" class="book-label">Date</label>
+                  <input id="winDateInput" type="date" required />
+                </div>
+                <div>
+                  <label class="book-label">Chapter</label>
+                  <select id="winTagSelect">
+                    <option value="Abundance">Abundance</option>
+                    <option value="Peace">Peace</option>
+                    <option value="Health">Health</option>
+                    <option value="Growth">Growth</option>
+                    <option value="Love">Love</option>
+                    <option value="Boundaries">Boundaries</option>
+                  </select>
+                </div>
+              </div>
+              <label for="winEntryInput" class="book-label">What happened today?</label>
+              <textarea id="winEntryInput" rows="2" placeholder="Write a moment worth keeping..."></textarea>
+              <button type="submit" class="book-btn">Stamp into Pocket Book</button>
+            </form>
 
-        <article class="card space-top">
-          <div class="card-meta">
-            <label for="winsBox" class="card-kicker">FREEFLOW NOTES</label>
-            <span class="muted-note">Auto-saved</span>
+            <div class="book-divider"><span>Recorded Pages</span></div>
+            <ul class="book-entries" id="winsList"></ul>
+
+            <div class="book-notes">
+              <label for="winsBox" class="book-label">Ruled Reflections</label>
+              <textarea id="winsBox" class="ruled-paper" rows="5" placeholder="Freeform notes of what you received in life..."></textarea>
+            </div>
           </div>
-          <textarea id="winsBox" rows="5" placeholder="Write freely about what you received in life..."></textarea>
-        </article>
+        </div>
       </section>
 
-      <!-- REVIEWS TAB -->
+      <!-- 3. REVIEWS — Segmented Switcher (Soft Morning Sky / Twilight Lavender) -->
       <section id="tab-reviews" class="tab-panel hidden" aria-labelledby="reviewsHeading">
-        <div class="section-header">
+        <div class="section-header reviews-head-wrap">
           <div>
-            <p class="eyebrow">Reflect &amp; Realign</p>
-            <h2 id="reviewsHeading">Weekly &amp; Monthly Check-In</h2>
+            <p class="eyebrow" id="reviewsEyebrow">Reflect &amp; Realign</p>
+            <h2 id="reviewsHeading">Reviews</h2>
           </div>
         </div>
 
-        <div class="segmented" role="tablist" aria-label="Check-in cadence">
-          <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-cadence="weekly">Weekly</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cadence="monthly">Monthly</button>
+        <div class="segmented" role="tablist" aria-label="Review type">
+          <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-cadence="weekly">Weekly Check-In</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cadence="monthly">Monthly Reset</button>
         </div>
 
-        <article class="card">
-          <div class="rating-row">
-            <div>
-              <div class="field-label">Alignment</div>
-              <p class="field-sub">How true did your choices feel?</p>
+        <!-- WEEKLY CHECK-IN — Soft Morning Sky (#E8F1F8) -->
+        <div id="weeklyPane" class="theme-weekly">
+          <div class="sky-card sky-header-card">
+            <p class="sky-eyebrow">WEEKLY CHECK-IN &middot; SOFT MORNING SKY</p>
+            <h3>Gentle Week Review</h3>
+            <div class="two-col">
+              <div>
+                <label for="weekStartInput" class="sky-label">Week Start (Mon)</label>
+                <input id="weekStartInput" type="date" />
+              </div>
+              <div>
+                <label for="weekEndInput" class="sky-label">Week End (Sun)</label>
+                <input id="weekEndInput" type="date" />
+              </div>
             </div>
-            <div class="rating-dots" id="alignmentRating" role="radiogroup" aria-label="Alignment rating 1 to 5"></div>
           </div>
 
-          <div class="divider"></div>
-
-          <div class="rating-row">
-            <div>
-              <div class="field-label">Energy</div>
-              <p class="field-sub">How rested &amp; nourished did you feel?</p>
+          <!-- Guilt-Free Mon–Sun Habit Tracker (9 habits) -->
+          <div class="sky-card">
+            <div class="sky-card-head">
+              <h4>Guilt-Free Habit Tracker</h4>
+              <span class="sky-muted">Tap softly &middot; no streaks required</span>
             </div>
-            <div class="rating-dots" id="energyRating" role="radiogroup" aria-label="Energy rating 1 to 5"></div>
+            <div class="habit-table-wrap">
+              <table class="habit-table" aria-label="Weekly habit tracker">
+                <thead>
+                  <tr>
+                    <th>Habit</th>
+                    <th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th>
+                  </tr>
+                </thead>
+                <tbody id="habitTrackerBody"></tbody>
+              </table>
+            </div>
           </div>
-        </article>
 
-        <article class="card stack-form">
-          <div class="card-meta">
-            <label for="reviewBox" class="card-kicker" id="reviewPromptLabel">WEEKLY REFLECTION</label>
-            <span class="muted-note">Auto-saved</span>
+          <!-- 8 Reflection Prompts -->
+          <div class="sky-card">
+            <div class="sky-card-head">
+              <h4>8 Reflection Prompts</h4>
+              <span class="sky-muted">Auto-saved</span>
+            </div>
+            <div id="weeklyPromptsContainer" class="stack-gap"></div>
           </div>
-          <textarea id="reviewBox" rows="5" placeholder="Reflections, alignment notes, what felt heavy, and what you're releasing..."></textarea>
 
-          <label for="reviewPriorities" class="field-label space-top-sm">Priorities ahead</label>
-          <textarea id="reviewPriorities" rows="3" placeholder="1. &#10;2. &#10;3. "></textarea>
+          <!-- 1–5 Alignment Sliders (7 dimensions) -->
+          <div class="sky-card">
+            <div class="sky-card-head">
+              <h4>Alignment Check (1–5)</h4>
+              <span class="sky-muted">Notice, don't judge</span>
+            </div>
+            <div id="weeklySlidersContainer" class="sliders-stack"></div>
+          </div>
 
-          <button type="button" class="btn-primary" id="saveReviewSnapshotBtn">Save Check-In Snapshot</button>
-        </article>
+          <!-- Next Week's Intentions -->
+          <div class="sky-card">
+            <h4>Next Week's Intentions</h4>
+            <p class="sky-muted" style="margin:0 0 12px">3 priorities to anchor your week lightly.</p>
+            <div class="stack-gap">
+              <div>
+                <label for="nwPriority1" class="sky-label">Priority 1</label>
+                <input id="nwPriority1" type="text" placeholder="First gentle priority..." />
+              </div>
+              <div>
+                <label for="nwPriority2" class="sky-label">Priority 2</label>
+                <input id="nwPriority2" type="text" placeholder="Second gentle priority..." />
+              </div>
+              <div>
+                <label for="nwPriority3" class="sky-label">Priority 3</label>
+                <input id="nwPriority3" type="text" placeholder="Third gentle priority..." />
+              </div>
+              <div>
+                <label for="nwHabit" class="sky-label">1 habit to improve</label>
+                <input id="nwHabit" type="text" placeholder="One tiny rhythm to nurture..." />
+              </div>
+              <div>
+                <label for="nwExperience" class="sky-label">1 thing to experience</label>
+                <input id="nwExperience" type="text" placeholder="A walk, meal, museum, slow evening..." />
+              </div>
+              <div>
+                <label for="nwLetGo" class="sky-label">1 thing to stop worrying about</label>
+                <input id="nwLetGo" type="text" placeholder="Set this down gently..." />
+              </div>
+            </div>
+            <button type="button" class="sky-btn space-top-sm" id="saveWeeklySnapshotBtn">Save Weekly Snapshot</button>
+          </div>
 
-        <div class="list-header" id="reviewArchiveHeader">
-          <span class="card-kicker">PAST CHECK-INS</span>
-          <span class="muted-note" id="reviewCountLabel">0 saved</span>
+          <p class="sky-reminder">Reminder: Soft consistency beats perfection. You are allowed to begin again every Monday with kindness.</p>
+
+          <div class="list-header sky-archive-head">
+            <span class="sky-eyebrow" style="margin:0">SAVED WEEKLY SNAPSHOTS</span>
+            <span class="sky-muted" id="weeklySnapCount">0 saved</span>
+          </div>
+          <ul class="entry-list" id="weeklyArchiveList"></ul>
         </div>
-        <ul class="entry-list" id="reviewArchiveList"></ul>
+
+        <!-- MONTHLY RESET — Twilight Lavender (#1D1633) / Lilac (#D8CCF8) -->
+        <div id="monthlyPane" class="theme-monthly hidden">
+          <div class="twilight-card twilight-header-card">
+            <p class="twilight-eyebrow">MONTHLY RESET &middot; 2027</p>
+            <div class="month-switch-row">
+              <button type="button" class="twilight-arrow" id="resetMonthPrev" aria-label="Previous month">‹</button>
+              <h3 id="resetMonthTitle">January 2027</h3>
+              <button type="button" class="twilight-arrow" id="resetMonthNext" aria-label="Next month">›</button>
+            </div>
+          </div>
+
+          <div id="monthlySectionsContainer" class="stack-gap"></div>
+
+          <button type="button" class="twilight-btn" id="saveMonthlySnapshotBtn">Save Monthly Reset</button>
+          <p class="twilight-reminder">Month-end reminder: Honor how far you quietly traveled. Take what nourished you; leave the rest at the door of the month.</p>
+        </div>
       </section>
 
-      <!-- HEALTH TAB — PINK CATALOG -->
+      <!-- 4. HEALTH — PINK CATALOG (Strictly Scoped ONLY to this tab!) -->
       <section id="tab-health" class="tab-panel hidden" aria-labelledby="healthHeading">
-        <div class="pink-zone">
+        <div class="theme-health pink-zone">
           <div class="pink-header">
             <div>
-              <p class="pink-eyebrow">Soft Sanctuary</p>
-              <h2 id="healthHeading">Health — Pink Catalog</h2>
+              <p class="pink-eyebrow">Pink Catalog &middot; Scoped Sanctuary</p>
+              <h2 id="healthHeading">Health</h2>
             </div>
             <div class="pink-counter" id="pinkMonthCount">0 ♥</div>
           </div>
@@ -268,86 +387,192 @@
             <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
           </div>
 
-          <div class="days" id="calendarDays" role="grid" aria-label="Monthly calendar"></div>
+          <div class="days" id="calendarDays" role="grid" aria-label="Health Pink Catalog calendar"></div>
 
-          <p class="pink-hint">Tap any date to toggle a <strong>♥ blocker</strong> and add comfort notes below.</p>
+          <p class="pink-hint">Tap any date to stamp a crisp <strong>♥ blocker</strong> and open its note field below.</p>
 
-          <div class="pink-note-panel" id="pinkNotePanel">
+          <div class="pink-note-panel hidden" id="pinkNotePanel">
             <div class="pink-note-head">
               <strong id="selectedDateTitle">Select a day</strong>
-              <button type="button" class="pink-toggle-btn" id="selectedDateToggleBtn">Toggle ♥</button>
+              <button type="button" class="pink-toggle-btn" id="selectedDateToggleBtn">♥ Blocked</button>
             </div>
-            <div class="pink-moods" id="pinkMoodRow" role="group" aria-label="Daily comfort tag">
+            <div class="pink-moods" id="pinkMoodRow" role="group" aria-label="Comfort tag">
               <button type="button" class="pink-chip" data-mood="Rest">Rest</button>
               <button type="button" class="pink-chip" data-mood="Cramps">Cramps</button>
               <button type="button" class="pink-chip" data-mood="Low energy">Low energy</button>
               <button type="button" class="pink-chip" data-mood="Calm">Calm</button>
               <button type="button" class="pink-chip" data-mood="Radiant">Radiant</button>
             </div>
-            <input id="pinkDayNote" type="text" placeholder="Add a gentle note for this day..." autocomplete="off" />
+            <input id="pinkDayNote" type="text" placeholder="Gentle note for this date..." autocomplete="off" />
           </div>
         </div>
       </section>
 
-      <!-- MONEY TAB -->
+      <!-- 5. MONEY — Velvet Forest Green (#0D1F1B) / Champagne Gold (#D9B978) -->
       <section id="tab-money" class="tab-panel hidden" aria-labelledby="moneyHeading">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">Mindful Abundance</p>
-            <h2 id="moneyHeading">Money Ledger</h2>
+        <div class="theme-money forest-shell">
+          <div class="forest-head">
+            <div>
+              <p class="forest-eyebrow">Velvet Ledger &middot; Mindful Abundance</p>
+              <h2 id="moneyHeading">Money</h2>
+            </div>
+            <span class="forest-pill" id="moneyMonthLabel">Dec 2026</span>
           </div>
-          <span class="money-pill" id="moneyMonthLabel">Dec 2026</span>
-        </div>
 
-        <article class="card money-summary">
-          <span class="card-kicker">THIS MONTH'S SPEND</span>
-          <div class="money-big" id="moneyTotalDisplay">₹0</div>
-          <div class="breakdown-bars" id="moneyBreakdown"></div>
-        </article>
+          <div class="forest-card forest-summary">
+            <span class="forest-kicker">THIS MONTH'S SPEND</span>
+            <div class="forest-total" id="moneyTotalDisplay">₹0</div>
+            <div class="breakdown-bars" id="moneyBreakdown"></div>
+          </div>
 
-        <article class="card">
-          <form id="moneyForm" class="stack-form">
+          <form id="moneyForm" class="forest-card stack-gap">
             <div class="two-col">
               <div>
-                <label for="moneyAmount" class="field-label">Amount (₹)</label>
+                <label for="moneyAmount" class="forest-label">Amount (₹) *</label>
                 <input id="moneyAmount" type="number" inputmode="decimal" min="1" step="any" placeholder="450" required />
               </div>
               <div>
-                <label for="moneyDate" class="field-label">Date</label>
+                <label for="moneyDate" class="forest-label">Date</label>
                 <input id="moneyDate" type="date" required />
               </div>
             </div>
-            <label for="moneyInput" class="field-label">Why did I spend this?</label>
-            <input id="moneyInput" type="text" placeholder="Warm dinner with family, nourishing groceries, joy..." autocomplete="off" />
-            <div class="chip-row" id="moneyCatRow" role="group" aria-label="Spending category">
-              <button type="button" class="chip active" data-cat="Food">Food</button>
-              <button type="button" class="chip" data-cat="Self-care">Self-care</button>
-              <button type="button" class="chip" data-cat="Home">Home</button>
-              <button type="button" class="chip" data-cat="Travel">Travel</button>
-              <button type="button" class="chip" data-cat="Joy">Joy</button>
-              <button type="button" class="chip" data-cat="Essentials">Essentials</button>
-            </div>
-            <button type="submit" class="btn-primary">Log Spend</button>
-          </form>
-        </article>
 
-        <div class="list-header">
-          <span class="card-kicker">RECENT ENTRIES</span>
-          <button type="button" class="btn-text btn-sm" id="moneyFilterToggle">All months</button>
+            <div>
+              <label class="forest-label">Category</label>
+              <div class="chip-row" id="moneyCatRow" role="group" aria-label="Expense category">
+                <button type="button" class="forest-chip active" data-cat="Food">Food</button>
+                <button type="button" class="forest-chip" data-cat="Self-care">Self-care</button>
+                <button type="button" class="forest-chip" data-cat="Home">Home</button>
+                <button type="button" class="forest-chip" data-cat="Travel">Travel</button>
+                <button type="button" class="forest-chip" data-cat="Joy">Joy</button>
+                <button type="button" class="forest-chip" data-cat="Essentials">Essentials</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="moneyInput" class="forest-label">Why did I spend this? *</label>
+              <input id="moneyInput" type="text" placeholder="Required — e.g., warm dinner with family, peace, necessity..." autocomplete="off" required />
+            </div>
+
+            <button type="submit" class="forest-btn">Log Expense</button>
+          </form>
+
+          <div class="list-header">
+            <span class="forest-kicker">LEDGER ENTRIES</span>
+            <button type="button" class="forest-link" id="moneyFilterToggle">All months</button>
+          </div>
+          <ul class="entry-list" id="moneyList"></ul>
         </div>
-        <ul class="entry-list" id="moneyList"></ul>
+      </section>
+
+      <!-- 6. VAULT & SEASONS (Accessible from Home & topbar star icon) -->
+      <section id="tab-vault" class="tab-panel hidden theme-vault" aria-labelledby="vaultHeading">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">2027 Archives</p>
+            <h2 id="vaultHeading">Vault &amp; Seasons</h2>
+          </div>
+          <button type="button" class="btn-ghost btn-sm" data-jump="home">← Home</button>
+        </div>
+
+        <div class="vault-tabs" role="tablist" aria-label="Vault sections">
+          <button type="button" class="vault-pill active" data-vault="seasons">Seasons</button>
+          <button type="button" class="vault-pill" data-vault="vision">Vision Board</button>
+          <button type="button" class="vault-pill" data-vault="affirmations">I Am...</button>
+          <button type="button" class="vault-pill" data-vault="alterego">Alter Ego</button>
+        </div>
+
+        <!-- Seasons of Work (Q1–Q4 2027) -->
+        <div id="vault-seasons" class="vault-pane">
+          <p class="muted-lead">Shape 2027 in four unhurried chapters. Changes update your Home progress strip live.</p>
+          <div id="seasonsEditorList" class="stack-gap"></div>
+        </div>
+
+        <!-- Vision Board -->
+        <div id="vault-vision" class="vault-pane hidden">
+          <article class="card">
+            <div class="card-meta">
+              <span class="card-kicker">SIGNATURE VISION BOARD</span>
+              <span class="muted-note">./assets/vision-board.png</span>
+            </div>
+            <div class="vision-hero-frame">
+              <img src="./assets/vision-board.png" alt="Becoming 2027 Vision Board" id="featuredVisionImg" loading="lazy" />
+            </div>
+            <p class="field-sub" style="margin-top:8px">Replace <code>assets/vision-board.png</code> in your repo anytime to customize this centerpiece, or upload images directly below (stored privately in IndexedDB).</p>
+          </article>
+
+          <article class="card">
+            <form id="visionUploadForm" class="stack-gap">
+              <label for="visionFileInput" class="field-label">Upload an image to your local gallery</label>
+              <input id="visionCaptionInput" type="text" placeholder="Optional caption — e.g., sunlit reading corner, calm morning..." />
+              <label class="btn-primary file-btn" for="visionFileInput">
+                + Choose Image (Saved Offline)
+                <input id="visionFileInput" type="file" accept="image/*" hidden />
+              </label>
+            </form>
+          </article>
+
+          <div class="vision-grid" id="visionGallery"></div>
+        </div>
+
+        <!-- 2027 — The Woman I Am Becoming ("I am...") -->
+        <div id="vault-affirmations" class="vault-pane hidden">
+          <article class="card">
+            <div class="card-meta">
+              <span class="card-kicker">2027 &middot; THE WOMAN I AM BECOMING</span>
+            </div>
+            <p class="field-sub" style="margin:0 0 12px">Original “I am...” affirmations anchored in your becoming.</p>
+            <form id="affirmForm" class="affirm-add-row">
+              <input id="affirmInput" type="text" placeholder="I am..." autocomplete="off" required />
+              <button type="submit" class="btn-primary btn-sm">Add</button>
+            </form>
+          </article>
+          <ul class="affirm-list" id="affirmList"></ul>
+        </div>
+
+        <!-- Alter Ego Editorial Page -->
+        <div id="vault-alterego" class="vault-pane hidden">
+          <article class="card editorial-card">
+            <p class="editorial-eyebrow">RESERVED EDITORIAL PAGE</p>
+            <h3 class="editorial-title">The Alter Ego</h3>
+            <p class="editorial-sub">Define the grounded, luminous version of you who already lives inside 2027.</p>
+
+            <div class="stack-gap" style="margin-top:16px">
+              <div>
+                <label for="aeName" class="field-label">Her Name / Archetype</label>
+                <input id="aeName" type="text" placeholder="e.g., The Calm Architect, Soft Power, Golden Hour Meenamma..." />
+              </div>
+              <div>
+                <label for="aeEssence" class="field-label">Essence &amp; Energy</label>
+                <textarea id="aeEssence" rows="3" placeholder="How does she enter a room? What does her nervous system feel like?"></textarea>
+              </div>
+              <div>
+                <label for="aeStandards" class="field-label">Non-Negotiable Boundaries &amp; Standards</label>
+                <textarea id="aeStandards" rows="3" placeholder="What does she politely decline? What does she protect fiercely?"></textarea>
+              </div>
+              <div>
+                <label for="aeAesthetic" class="field-label">Visual Signature, Rituals &amp; Voice</label>
+                <textarea id="aeAesthetic" rows="3" placeholder="Colors, textures, morning rhythm, how she speaks when challenged..."></textarea>
+              </div>
+              <div>
+                <label for="aeMantra" class="field-label">Invocation Line</label>
+                <input id="aeMantra" type="text" placeholder="One sentence that brings her forward immediately..." />
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
     </main>
   </div>
 
-  <!-- Fixed Mobile-First Bottom Navigation -->
+  <!-- Exactly 5 Primary Bottom Tabs -->
   <nav class="nav" aria-label="Primary navigation">
     <button type="button" class="nav-btn active" data-tab="home" aria-current="page">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
       <span>Home</span>
     </button>
     <button type="button" class="nav-btn" data-tab="wins">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       <span>Wins</span>
     </button>
     <button type="button" class="nav-btn" data-tab="reviews">
@@ -364,14 +589,25 @@
     </button>
   </nav>
 
-  <!-- Backup & Data Modal -->
+  <!-- Settings & Backup Modal -->
   <dialog class="sheet-modal" id="backupModal" aria-labelledby="backupModalTitle">
     <div class="sheet-inner">
       <div class="sheet-head">
-        <h3 id="backupModalTitle">Sanctuary Backup &amp; App</h3>
-        <button type="button" class="icon-btn" id="backupCloseBtn" aria-label="Close modal">✕</button>
+        <h3 id="backupModalTitle">Settings &amp; Backup</h3>
+        <button type="button" class="icon-btn" id="backupCloseBtn" aria-label="Close settings">✕</button>
       </div>
-      <p class="sheet-copy">All your signs, wins, check-ins, Pink Catalog dates, and ₹ ledger stay private on this device — even offline.</p>
+      <p class="sheet-copy">Everything stays private on your device. Save JSON backups to Google Drive anytime.</p>
+
+      <div class="setting-row">
+        <div>
+          <strong>Reduced Motion</strong>
+          <span class="field-sub" style="display:block">Pause starfield trails &amp; drift animations</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="reducedMotionToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
 
       <div class="sheet-actions">
         <button type="button" class="btn-primary" id="exportDataBtn">Export Backup (.json)</button>
@@ -379,43 +615,36 @@
           Import Backup (.json)
           <input type="file" id="importFileInput" accept="application/json,.json" hidden />
         </label>
-        <button type="button" class="btn-ghost" id="modalInstallBtn">How to install on phone</button>
+        <button type="button" class="btn-ghost" id="modalInstallBtn">Install to Home Screen Guide</button>
       </div>
 
       <div class="sheet-foot">
-        <span class="muted-note" id="storageMeta">Local storage active</span>
+        <span class="muted-note" id="storageMeta">Local storage + IndexedDB active</span>
         <button type="button" class="btn-danger-text" id="clearDataBtn">Reset all data</button>
       </div>
     </div>
   </dialog>
 
-  <!-- iOS / Manual Install Guide Modal -->
+  <!-- Install Guide Modal -->
   <dialog class="sheet-modal" id="installGuideModal" aria-labelledby="installGuideTitle">
     <div class="sheet-inner">
       <div class="sheet-head">
-        <h3 id="installGuideTitle">Add Becoming to Home Screen</h3>
-        <button type="button" class="icon-btn" id="installGuideCloseBtn" aria-label="Close modal">✕</button>
+        <h3 id="installGuideTitle">Install Becoming</h3>
+        <button type="button" class="icon-btn" id="installGuideCloseBtn" aria-label="Close guide">✕</button>
       </div>
       <div class="install-steps">
         <div class="install-step">
           <span class="step-num">1</span>
           <div>
-            <strong>iPhone / iPad (Safari)</strong>
-            <p>Tap the <strong>Share</strong> button, then choose <strong>Add to Home Screen</strong>.</p>
+            <strong>Android (Chrome)</strong>
+            <p>Tap the <strong>⋮ menu</strong> and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
           </div>
         </div>
         <div class="install-step">
           <span class="step-num">2</span>
           <div>
-            <strong>Android (Chrome)</strong>
-            <p>Tap the <strong>⋮ menu</strong> at the top right, then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
-          </div>
-        </div>
-        <div class="install-step">
-          <span class="step-num">3</span>
-          <div>
-            <strong>Desktop (Chrome / Edge)</strong>
-            <p>Click the install icon in the address bar to keep Becoming in its own calm window.</p>
+            <strong>iPhone / iPad (Safari)</strong>
+            <p>Tap <strong>Share</strong>, then select <strong>Add to Home Screen</strong>.</p>
           </div>
         </div>
       </div>
@@ -423,15 +652,17 @@
     </div>
   </dialog>
 
-  <!-- Service Worker Update Banner -->
+  <!-- Service Worker Update Toast -->
   <div class="update-toast hidden" id="updateToast" role="status" aria-live="polite">
     <span>A fresh version of Becoming is ready.</span>
-    <button type="button" class="btn-primary btn-sm" id="updateApplyBtn">Refresh</button>
+    <button type="button" class="btn-primary btn-sm" id="updateApplyBtn">Update</button>
   </div>
 
   <!-- Transient Feedback Toast -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="./db.js" defer></script>
+  <script src="./starflow.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

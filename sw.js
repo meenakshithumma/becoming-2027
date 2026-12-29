@@ -1,10 +1,13 @@
-const CACHE_VERSION = "becoming-pwa-v1.0.0";
+const CACHE_VERSION = "becoming-pwa-v2.0.0";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
+  "./starflow.js",
+  "./db.js",
   "./app.js",
-  "./manifest.webmanifest",
+  "./manifest.json",
+  "./assets/vision-board.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
@@ -48,7 +51,6 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  // Offline navigation fallback: serve cached index.html
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -64,7 +66,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first with background refresh for same-origin app shell assets
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(request).then((cached) => {
@@ -84,7 +85,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // External assets (e.g., optional fonts): network-first, cache fallback
   event.respondWith(
     fetch(request)
       .then((response) => {
