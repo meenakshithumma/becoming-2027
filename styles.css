@@ -754,26 +754,27 @@ select:focus {
 
 /* Guilt-Free Mon–Sun Habit Table */
 .habit-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.habit-table { width: 100%; border-collapse: collapse; min-width: 320px; }
+.habit-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .habit-table th {
-  font-size: 0.69rem;
+  font-size: 0.66rem;
   font-weight: 700;
   color: var(--sky-muted);
-  padding: 4px 2px 8px;
+  padding: 4px 1px 7px;
   text-align: center;
+  width: 8.5%;
 }
-.habit-table th:first-child { text-align: left; width: 42%; }
-.habit-table td { padding: 5px 2px; border-top: 1px solid rgba(59, 115, 165, 0.1); text-align: center; }
-.habit-table td.habit-name { text-align: left; font-size: 0.76rem; font-weight: 500; color: var(--sky-ink); line-height: 1.25; padding-right: 6px; }
+.habit-table th:first-child { text-align: left; width: 40.5%; }
+.habit-table td { padding: 5px 1px; border-top: 1px solid rgba(59, 115, 165, 0.1); text-align: center; }
+.habit-table td.habit-name { text-align: left; font-size: 0.72rem; font-weight: 500; color: var(--sky-ink); line-height: 1.2; padding-right: 4px; word-break: break-word; }
 
 .habit-dot {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   border: 1.5px solid rgba(59, 115, 165, 0.3);
   background: #F4F8FC;
   color: transparent;
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   cursor: pointer;
   display: inline-grid;
   place-items: center;
@@ -1039,23 +1040,23 @@ select:focus {
    ================================================================= */
 .vault-tabs {
   display: flex;
-  gap: 7px;
-  overflow-x: auto;
-  padding-bottom: 6px;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-bottom: 12px;
-  -webkit-overflow-scrolling: touch;
 }
 .vault-pill {
-  flex-shrink: 0;
+  flex: 1 1 auto;
+  text-align: center;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(17, 23, 46, 0.65);
   color: var(--muted);
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 8px 10px;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
 }
 .vault-pill.active { background: var(--gold); border-color: var(--gold); color: #16130C; }
 

@@ -12,7 +12,7 @@ An offline-first, mobile-first sanctuary with a 3-layer **Starflow Canvas**, ded
 - **Health — Pink Catalog (`#F9DCE5` / `#FFF2F6` / `#E11D48`)**: Strictly scoped to the Health tab — tap any date to stamp a crimson ♥ blocker and open its note field.
 - **Money (Velvet Forest Green `#0D1F1B` / Champagne Gold `#D9B978`)**: Fast expense logger in `₹` with Amount, Category, required `"Why did I spend this?"` reason field, and monthly breakdown.
 - **Vault & Seasons**: Seasons of Work (Q1–Q4), Vision Board gallery (`./assets/vision-board.png` + offline local uploads stored in **IndexedDB**), 2027 `"I am..."` affirmations, and a reserved **Alter Ego** editorial page.
-- **Offline PWA & Safe Backup**: `manifest.json`, `sw.js` (`becoming-pwa-v2.0.0`), all relative `./` paths, and one-tap **Export / Import Backup (`.json`)** including Vision Board images.
+- **Offline PWA & Safe Backup**: `manifest.json`, `sw.js` (`becoming-pwa-v2.0.1`), all relative `./` paths, and one-tap **Export / Import Backup (`.json`)** including Vision Board images.
 
 ## Live URL & Android Install
 Open `https://meenakshithumma.github.io/becoming-2027/` in Chrome on Android and tap **Install** (or **⋮ → Install app**).
