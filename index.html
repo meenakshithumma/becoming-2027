@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070A16" />
+  <meta name="description" content="Becoming — 2027. An installable, offline-first personal sanctuary for daily universe signs, wins, check-ins, Pink Catalog health calendar, and mindful money ledger." />
+
+  <!-- PWA & iOS standalone tags -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Becoming" />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <title>Becoming — 2027</title>
+
+  <!-- Optional editorial typography with instant system fallbacks offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <!-- Opening Universe Sign Ritual -->
+  <section class="sign-hero" id="signHero" aria-label="Daily Universe Sign">
+    <div class="sign-inner">
+      <div class="hero-emblem" aria-hidden="true">
+        <img src="./icons/favicon.svg" alt="" width="56" height="56" />
+      </div>
+      <p class="hero-eyebrow">2027 &middot; THE WOMAN I AM BECOMING</p>
+      <h1 class="hero-greeting">Hey Meenamma,</h1>
+      <blockquote class="hero-sign" id="dailySign">
+        You allow abundance and money naturally, and your timing is working in your favor.
+      </blockquote>
+      <div class="hero-actions">
+        <button type="button" class="btn-ghost" id="heroShuffleBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
+          Another sign
+        </button>
+        <button type="button" class="btn-primary" id="enterAppBtn">
+          Enter Becoming
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </button>
+      </div>
+      <p class="scroll-hint">Scroll down gently to enter</p>
+    </div>
+  </section>
+
+  <!-- Main App Shell -->
+  <div class="app-shell" id="appShell">
+    <header class="topbar">
+      <button type="button" class="brand-btn" id="backToSignBtn" title="Return to opening sign">
+        <img src="./icons/favicon.svg" alt="" width="24" height="24" />
+        <span class="brand-name">Becoming</span>
+      </button>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="connectionBadge" title="Offline-ready storage active">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="connectionText">Ready</span>
+        </span>
+        <button type="button" class="icon-btn install-trigger hidden" id="installHeaderBtn" aria-label="Install app" title="Install app">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="backupOpenBtn" aria-label="Backup and settings" title="Backup &amp; settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="container" id="mainContent">
+      <!-- HOME TAB -->
+      <section id="tab-home" class="tab-panel" aria-labelledby="homeHeading">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" id="todayDateLabel">Tuesday, Dec 29</p>
+            <h2 id="homeHeading">Home Hub</h2>
+          </div>
+          <span class="save-indicator" id="globalSaveIndicator">Saved offline</span>
+        </div>
+
+        <!-- Install prompt card (auto-hidden when already installed or dismissed) -->
+        <div class="install-banner hidden" id="installBanner">
+          <div class="install-banner-copy">
+            <strong>Install Becoming on your phone</strong>
+            <span>Fast launch, full-screen calm, works offline.</span>
+          </div>
+          <div class="install-banner-actions">
+            <button type="button" class="btn-primary btn-sm" id="installBannerBtn">Install</button>
+            <button type="button" class="btn-text btn-sm" id="installDismissBtn" aria-label="Dismiss install banner">Later</button>
+          </div>
+        </div>
+
+        <!-- Active Universe Sign Card (visible right inside Home!) -->
+        <article class="card sign-card">
+          <div class="card-meta">
+            <span class="card-kicker">UNIVERSE SIGN</span>
+            <span class="card-counter" id="signCounter">1 / 12</span>
+          </div>
+          <p class="sign-quote" id="homeSignText">
+            You allow abundance and money naturally, and your timing is working in your favor.
+          </p>
+          <div class="sign-controls">
+            <button type="button" class="btn-primary btn-sm" id="nextSignBtn">Next Universe Sign</button>
+            <button type="button" class="btn-ghost btn-sm" id="favSignBtn" aria-pressed="false">
+              <span id="favSignHeart">♡</span> Save
+            </button>
+          </div>
+        </article>
+
+        <!-- Clean Snapshot Metrics -->
+        <div class="snapshot-grid" role="list" aria-label="Monthly overview">
+          <button type="button" class="snapshot-tile" data-jump="wins" role="listitem">
+            <span class="tile-label">Wins</span>
+            <strong class="tile-value" id="statWinsCount">0</strong>
+            <span class="tile-sub">logged</span>
+          </button>
+          <button type="button" class="snapshot-tile snapshot-pink" data-jump="health" role="listitem">
+            <span class="tile-label">Pink Days</span>
+            <strong class="tile-value" id="statHeartCount">0</strong>
+            <span class="tile-sub" id="statHeartMonth">this month</span>
+          </button>
+          <button type="button" class="snapshot-tile" data-jump="money" role="listitem">
+            <span class="tile-label">Spent</span>
+            <strong class="tile-value" id="statMoneyTotal">₹0</strong>
+            <span class="tile-sub">this month</span>
+          </button>
+        </div>
+
+        <!-- Daily Intention -->
+        <article class="card">
+          <div class="card-meta">
+            <label for="intentionInput" class="card-kicker">TODAY'S INTENTION</label>
+            <span class="muted-note">Auto-saved</span>
+          </div>
+          <input id="intentionInput" type="text" placeholder="One gentle focus for today..." autocomplete="off" />
+        </article>
+
+        <!-- Saved Favorite Signs -->
+        <article class="card hidden" id="favoritesCard">
+          <div class="card-meta">
+            <span class="card-kicker">KEPT SIGNS</span>
+            <span class="muted-note" id="favCountLabel">0 saved</span>
+          </div>
+          <ul class="fav-list" id="favSignsList"></ul>
+        </article>
+      </section>
+
+      <!-- WINS TAB -->
+      <section id="tab-wins" class="tab-panel hidden" aria-labelledby="winsHeading">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Gratitude &amp; Evidence</p>
+            <h2 id="winsHeading">Not So Little Wins</h2>
+          </div>
+        </div>
+
+        <article class="card">
+          <form id="winForm" class="stack-form">
+            <label for="winEntryInput" class="field-label">Capture a win or something you received</label>
+            <textarea id="winEntryInput" rows="2" placeholder="A kind moment, a boundary honored, unexpected money, quiet peace..."></textarea>
+            <div class="chip-row" id="winTagRow" role="group" aria-label="Win category">
+              <button type="button" class="chip active" data-tag="Abundance">Abundance</button>
+              <button type="button" class="chip" data-tag="Peace">Peace</button>
+              <button type="button" class="chip" data-tag="Health">Health</button>
+              <button type="button" class="chip" data-tag="Growth">Growth</button>
+              <button type="button" class="chip" data-tag="Love">Love</button>
+            </div>
+            <button type="submit" class="btn-primary">Add Win</button>
+          </form>
+        </article>
+
+        <div class="list-header">
+          <span class="card-kicker">LOGGED WINS</span>
+          <span class="muted-note" id="winsTotalLabel">0 entries</span>
+        </div>
+        <ul class="entry-list" id="winsList"></ul>
+
+        <article class="card space-top">
+          <div class="card-meta">
+            <label for="winsBox" class="card-kicker">FREEFLOW NOTES</label>
+            <span class="muted-note">Auto-saved</span>
+          </div>
+          <textarea id="winsBox" rows="5" placeholder="Write freely about what you received in life..."></textarea>
+        </article>
+      </section>
+
+      <!-- REVIEWS TAB -->
+      <section id="tab-reviews" class="tab-panel hidden" aria-labelledby="reviewsHeading">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Reflect &amp; Realign</p>
+            <h2 id="reviewsHeading">Weekly &amp; Monthly Check-In</h2>
+          </div>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Check-in cadence">
+          <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-cadence="weekly">Weekly</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cadence="monthly">Monthly</button>
+        </div>
+
+        <article class="card">
+          <div class="rating-row">
+            <div>
+              <div class="field-label">Alignment</div>
+              <p class="field-sub">How true did your choices feel?</p>
+            </div>
+            <div class="rating-dots" id="alignmentRating" role="radiogroup" aria-label="Alignment rating 1 to 5"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="rating-row">
+            <div>
+              <div class="field-label">Energy</div>
+              <p class="field-sub">How rested &amp; nourished did you feel?</p>
+            </div>
+            <div class="rating-dots" id="energyRating" role="radiogroup" aria-label="Energy rating 1 to 5"></div>
+          </div>
+        </article>
+
+        <article class="card stack-form">
+          <div class="card-meta">
+            <label for="reviewBox" class="card-kicker" id="reviewPromptLabel">WEEKLY REFLECTION</label>
+            <span class="muted-note">Auto-saved</span>
+          </div>
+          <textarea id="reviewBox" rows="5" placeholder="Reflections, alignment notes, what felt heavy, and what you're releasing..."></textarea>
+
+          <label for="reviewPriorities" class="field-label space-top-sm">Priorities ahead</label>
+          <textarea id="reviewPriorities" rows="3" placeholder="1. &#10;2. &#10;3. "></textarea>
+
+          <button type="button" class="btn-primary" id="saveReviewSnapshotBtn">Save Check-In Snapshot</button>
+        </article>
+
+        <div class="list-header" id="reviewArchiveHeader">
+          <span class="card-kicker">PAST CHECK-INS</span>
+          <span class="muted-note" id="reviewCountLabel">0 saved</span>
+        </div>
+        <ul class="entry-list" id="reviewArchiveList"></ul>
+      </section>
+
+      <!-- HEALTH TAB — PINK CATALOG -->
+      <section id="tab-health" class="tab-panel hidden" aria-labelledby="healthHeading">
+        <div class="pink-zone">
+          <div class="pink-header">
+            <div>
+              <p class="pink-eyebrow">Soft Sanctuary</p>
+              <h2 id="healthHeading">Health — Pink Catalog</h2>
+            </div>
+            <div class="pink-counter" id="pinkMonthCount">0 ♥</div>
+          </div>
+
+          <div class="cal-nav">
+            <button type="button" class="cal-arrow" id="prevMonthBtn" aria-label="Previous month">‹</button>
+            <strong class="cal-month-label" id="calMonthLabel">December 2026</strong>
+            <button type="button" class="cal-arrow" id="nextMonthBtn" aria-label="Next month">›</button>
+          </div>
+
+          <div class="weekdays" aria-hidden="true">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+
+          <div class="days" id="calendarDays" role="grid" aria-label="Monthly calendar"></div>
+
+          <p class="pink-hint">Tap any date to toggle a <strong>♥ blocker</strong> and add comfort notes below.</p>
+
+          <div class="pink-note-panel" id="pinkNotePanel">
+            <div class="pink-note-head">
+              <strong id="selectedDateTitle">Select a day</strong>
+              <button type="button" class="pink-toggle-btn" id="selectedDateToggleBtn">Toggle ♥</button>
+            </div>
+            <div class="pink-moods" id="pinkMoodRow" role="group" aria-label="Daily comfort tag">
+              <button type="button" class="pink-chip" data-mood="Rest">Rest</button>
+              <button type="button" class="pink-chip" data-mood="Cramps">Cramps</button>
+              <button type="button" class="pink-chip" data-mood="Low energy">Low energy</button>
+              <button type="button" class="pink-chip" data-mood="Calm">Calm</button>
+              <button type="button" class="pink-chip" data-mood="Radiant">Radiant</button>
+            </div>
+            <input id="pinkDayNote" type="text" placeholder="Add a gentle note for this day..." autocomplete="off" />
+          </div>
+        </div>
+      </section>
+
+      <!-- MONEY TAB -->
+      <section id="tab-money" class="tab-panel hidden" aria-labelledby="moneyHeading">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Mindful Abundance</p>
+            <h2 id="moneyHeading">Money Ledger</h2>
+          </div>
+          <span class="money-pill" id="moneyMonthLabel">Dec 2026</span>
+        </div>
+
+        <article class="card money-summary">
+          <span class="card-kicker">THIS MONTH'S SPEND</span>
+          <div class="money-big" id="moneyTotalDisplay">₹0</div>
+          <div class="breakdown-bars" id="moneyBreakdown"></div>
+        </article>
+
+        <article class="card">
+          <form id="moneyForm" class="stack-form">
+            <div class="two-col">
+              <div>
+                <label for="moneyAmount" class="field-label">Amount (₹)</label>
+                <input id="moneyAmount" type="number" inputmode="decimal" min="1" step="any" placeholder="450" required />
+              </div>
+              <div>
+                <label for="moneyDate" class="field-label">Date</label>
+                <input id="moneyDate" type="date" required />
+              </div>
+            </div>
+            <label for="moneyInput" class="field-label">Why did I spend this?</label>
+            <input id="moneyInput" type="text" placeholder="Warm dinner with family, nourishing groceries, joy..." autocomplete="off" />
+            <div class="chip-row" id="moneyCatRow" role="group" aria-label="Spending category">
+              <button type="button" class="chip active" data-cat="Food">Food</button>
+              <button type="button" class="chip" data-cat="Self-care">Self-care</button>
+              <button type="button" class="chip" data-cat="Home">Home</button>
+              <button type="button" class="chip" data-cat="Travel">Travel</button>
+              <button type="button" class="chip" data-cat="Joy">Joy</button>
+              <button type="button" class="chip" data-cat="Essentials">Essentials</button>
+            </div>
+            <button type="submit" class="btn-primary">Log Spend</button>
+          </form>
+        </article>
+
+        <div class="list-header">
+          <span class="card-kicker">RECENT ENTRIES</span>
+          <button type="button" class="btn-text btn-sm" id="moneyFilterToggle">All months</button>
+        </div>
+        <ul class="entry-list" id="moneyList"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fixed Mobile-First Bottom Navigation -->
+  <nav class="nav" aria-label="Primary navigation">
+    <button type="button" class="nav-btn active" data-tab="home" aria-current="page">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="wins">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span>Wins</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="reviews">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Reviews</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="health">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span>Health</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="money">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
+      <span>Money</span>
+    </button>
+  </nav>
+
+  <!-- Backup & Data Modal -->
+  <dialog class="sheet-modal" id="backupModal" aria-labelledby="backupModalTitle">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <h3 id="backupModalTitle">Sanctuary Backup &amp; App</h3>
+        <button type="button" class="icon-btn" id="backupCloseBtn" aria-label="Close modal">✕</button>
+      </div>
+      <p class="sheet-copy">All your signs, wins, check-ins, Pink Catalog dates, and ₹ ledger stay private on this device — even offline.</p>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn-primary" id="exportDataBtn">Export Backup (.json)</button>
+        <label class="btn-ghost file-btn" for="importFileInput">
+          Import Backup (.json)
+          <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+        </label>
+        <button type="button" class="btn-ghost" id="modalInstallBtn">How to install on phone</button>
+      </div>
+
+      <div class="sheet-foot">
+        <span class="muted-note" id="storageMeta">Local storage active</span>
+        <button type="button" class="btn-danger-text" id="clearDataBtn">Reset all data</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- iOS / Manual Install Guide Modal -->
+  <dialog class="sheet-modal" id="installGuideModal" aria-labelledby="installGuideTitle">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <h3 id="installGuideTitle">Add Becoming to Home Screen</h3>
+        <button type="button" class="icon-btn" id="installGuideCloseBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="install-steps">
+        <div class="install-step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>iPhone / iPad (Safari)</strong>
+            <p>Tap the <strong>Share</strong> button, then choose <strong>Add to Home Screen</strong>.</p>
+          </div>
+        </div>
+        <div class="install-step">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Android (Chrome)</strong>
+            <p>Tap the <strong>⋮ menu</strong> at the top right, then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+          </div>
+        </div>
+        <div class="install-step">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Desktop (Chrome / Edge)</strong>
+            <p>Click the install icon in the address bar to keep Becoming in its own calm window.</p>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="installGuideDoneBtn">Got it</button>
+    </div>
+  </dialog>
+
+  <!-- Service Worker Update Banner -->
+  <div class="update-toast hidden" id="updateToast" role="status" aria-live="polite">
+    <span>A fresh version of Becoming is ready.</span>
+    <button type="button" class="btn-primary btn-sm" id="updateApplyBtn">Refresh</button>
+  </div>
+
+  <!-- Transient Feedback Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

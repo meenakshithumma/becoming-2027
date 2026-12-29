@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Becoming">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#1E1844" />
+      <stop offset="55%" stop-color="#0D1128" />
+      <stop offset="100%" stop-color="#070A16" />
+    </radialGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F3D58D" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#F3D58D" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0C4" />
+      <stop offset="50%" stop-color="#F3D58D" />
+      <stop offset="100%" stop-color="#D9AE57" />
+    </linearGradient>
+    <mask id="crescent">
+      <rect width="512" height="512" fill="white" />
+      <circle cx="292" cy="222" r="106" fill="black" />
+    </mask>
+  </defs>
+
+  <rect width="512" height="512" rx="108" fill="url(#sky)" />
+  <circle cx="256" cy="256" r="170" fill="url(#moonGlow)" />
+
+  <!-- Crescent moon -->
+  <circle cx="248" cy="260" r="118" fill="url(#gold)" mask="url(#crescent)" />
+
+  <!-- Four-point star nestled in the curve -->
+  <path d="M312 162 L321 193 L352 202 L321 211 L312 242 L303 211 L272 202 L303 193 Z" fill="#FFF1C9" />
+
+  <!-- Subtle companion sparkles -->
+  <path d="M362 276 L366 289 L379 293 L366 297 L362 310 L358 297 L345 293 L358 289 Z" fill="#B7A6F6" opacity="0.9" />
+  <circle cx="152" cy="176" r="4.5" fill="#F3D58D" opacity="0.6" />
+  <circle cx="182" cy="366" r="3.5" fill="#B7A6F6" opacity="0.65" />
+  <circle cx="348" cy="140" r="3" fill="#FFF1C9" opacity="0.55" />
+</svg>
